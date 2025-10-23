@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Your Movie Recommendations</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            background: linear-gradient(100deg, #b7ffeb 0%, #b2ffea 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            margin: 50px auto;
+            max-width: 540px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px #8aeae7;
+            background: white;
+            padding: 48px 40px;
+        }
+        
+        .nav {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        
+        .logout {
+            color: #34b0a2;
+            font-size: 15px;
+            text-decoration: none;
+        }
+        
+        .logout:hover {
+            text-decoration: underline;
+        }
+        
+        h2 {
+            color: #34b0a2;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+        
+        form {
+            margin-bottom: 24px;
+        }
+        
+        select,
+        button {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #9beeef;
+            font-size: 16px;
+        }
+        
+        button {
+            background: #34b0a2;
+            color: #fff;
+            border: none;
+            margin-left: 12px;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background: #12c3ab;
+        }
+        
+        .username {
+            color: #888;
+            margin-bottom: 12px;
+        }
+        
+        ul {
+            margin-top: 18px;
+        }
+        
+        li {
+            font-size: 18px;
+            padding: 6px 0;
+        }
+        
+        .none {
+            margin-top: 18px;
+            text-align: center;
+            color: #d12c2c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="nav"><a class="logout" href="{{ url_for('logout') }}">Logout</a></div>
+        <div class="username">Welcome, <b>{{ username }}</b></div>
+        <h2>Get Movie Recommendations</h2>
+        <form method="post">
+            <select name="genre" required>
+                <option value="">Pick a Genre</option>
+                {% for g in genres %}
+                    <option value="{{ g }}" {% if selected_genre==g %}selected{% endif %}>{{ g }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Show Movies</button>
+        </form>
+        {% if selected_genre %}
+        <b>Selected Genre:</b> {{ selected_genre }} <br> {% endif %} {% if recommendations %}
+        <ul>
+            {% for m in recommendations %}
+            <li>{{ m }}</li>
+            {% endfor %}
+        </ul>
+        {% if no_more_movies %}
+        <div class="none">No more movies available for this genre.</div>
+        {% endif %} {% endif %}
+    </div>
+</body>
+
+</html>
